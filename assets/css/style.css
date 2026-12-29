@@ -92,6 +92,6 @@ body { margin: 0; font-family: var(--font-body); background: var(--white); }
   height: 968px;
   background:
     linear-gradient(rgba(3, 9, 25, .55), rgba(3, 9, 25, .55)),
-    url("/assets/img/hero.jpg") center / cover no-repeat,
+    url("../img/hero.jpg") center / cover no-repeat,
     var(--navy-soft);
 }
