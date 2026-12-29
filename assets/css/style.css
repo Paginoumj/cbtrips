@@ -1,12 +1,97 @@
-/* CB Trips - folha de estilos principal */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --navy: #030919;
+  --navy-soft: #0C1424;
+  --white: #FFFFFF;
+  --silver: #BDC3C5;
+  --border: #9DA3A7;
+  --font-title: "Marcellus", Georgia, serif;
+  --font-body: "Manrope", Arial, sans-serif;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+body { margin: 0; font-family: var(--font-body); background: var(--white); }
+
+/* ===== Header ===== */
+.site-header { position: absolute; top: 0; left: 0; width: 100%; z-index: 10; }
+
+.header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 22px 24px 0;
+  align-items: flex-start;
+}
+
+.brand { display: block; text-decoration: none; margin-top: -1px; }
+.brand-name { display: block; font: 400 22px/26px var(--font-title); color: var(--silver); white-space: nowrap; }
+.brand-sub { display: block; font: 400 13px/18px var(--font-body); color: var(--white); margin-top: 3px; }
+
+.main-nav .nav-link { font-size: 14px; line-height: 20px; color: var(--white); text-align: center; white-space: nowrap; }
+.main-nav .nav-link:hover,
+.main-nav .nav-link:focus-visible { color: var(--silver); }
+
+.header-actions { display: flex; gap: 16px; }
+
+.header-actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.btn-lang { width: 90px; }
+.btn-whatsapp { width: 154px; }
+.header-actions .btn-lang { background: var(--white); }
+.header-actions .btn-whatsapp { background: var(--silver); }
+.header-actions .btn:active { color: var(--navy); }
+.header-actions .btn:hover { filter: brightness(.92); }
+.header-actions .btn.show { color: var(--navy); }
+
+.lang-menu {
+  width: 230px;
+  min-width: 230px;
+  padding: 7px 0;
+  margin-top: 0 !important;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.lang-menu .dropdown-item { height: 42px; padding: 0 20px; font-size: 15px; color: var(--navy); }
+.lang-menu .dropdown-item.active,
+.lang-menu .dropdown-item:hover { background: #E7EBED; color: var(--navy); }
+
+/* Telas menores que 1200px: menu recolhido */
+@media (max-width: 1199.98px) {
+  .navbar-collapse { margin-top: 12px; padding: 16px; background: var(--navy); border-radius: 8px; }
+  .main-nav .nav-link { text-align: left; }
+  .header-actions { margin-top: 12px; flex-wrap: wrap; }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .header-inner { padding: 22px 40px 0; }
+  .header-inner .navbar-collapse { align-items: flex-start; }
+  .main-nav { flex: 1; justify-content: space-evenly; margin-top: 13px; }
+  .main-nav .nav-link { padding: 0; }
+}
+
+/* Largura do layout original (1440px): posições exatas do SVG */
+@media (min-width: 1440px) {
+  .header-inner { padding: 22px 80px 0; }
+  .brand { width: 282.5px; }
+  .main-nav { flex: 0 0 735px; justify-content: flex-start; }
+  .main-nav .nav-item { width: 105px; }
+  .header-actions { margin-left: auto; }
+}
+
+/* ===== Fundo do topo ===== */
+.hero {
+  height: 968px;
+  background:
+    linear-gradient(rgba(3, 9, 25, .55), rgba(3, 9, 25, .55)),
+    url("/assets/img/hero.jpg") center / cover no-repeat,
+    var(--navy-soft);
 }
