@@ -1,0 +1,264 @@
+
+/* ==============================
+   OUR FLEET SECTION
+============================== */
+
+.fleet-section {
+    width: 100%;
+    padding: 70px 0 80px;
+    background-color: #FFFFFF;
+    overflow: hidden;
+}
+
+.fleet-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Section title */
+
+.fleet-title {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: #030919;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Carousel wrapper */
+
+.fleet-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 0 40px;
+}
+
+/* Carousel container */
+
+.fleet-carousel-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Carousel track */
+
+.fleet-track {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.5s ease;
+    will-change: transform;
+}
+
+/* Fleet cards */
+
+.fleet-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    height: 400px;
+    min-width: 0;
+    background-color: #E7EBED;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Vehicle photos */
+
+.fleet-photo {
+    width: 100%;
+    height: 240px;
+    background-color: #666D72;
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fleet-photo span {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Card information */
+
+.fleet-info {
+    padding: 28px 22px 15px;
+}
+
+.fleet-info h3 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #030919;
+    margin: 0 0 10px;
+}
+
+/* Passengers and luggage */
+
+.fleet-specifications {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #030919;
+    margin: 0 0 12px;
+}
+
+/* Vehicle description */
+
+.fleet-description {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #4C5358;
+    margin: 0;
+}
+
+/* Carousel arrows */
+
+.fleet-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #BDC3C5;
+    color: #030919;
+
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    z-index: 2;
+
+    transition: background-color 0.2s ease;
+}
+
+.fleet-arrow:hover {
+    background-color: #9DA3A7;
+}
+
+.fleet-arrow:disabled {
+    cursor: default;
+}
+
+.fleet-prev {
+    left: -30px;
+}
+
+.fleet-next {
+    right: -30px;
+}
+
+/* Carousel indicators */
+
+.fleet-indicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.fleet-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #9DA3A7;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.fleet-dot.active {
+    background-color: #030919;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 991px) {
+
+    .fleet-section {
+        padding: 60px 30px 70px;
+    }
+
+    .fleet-card {
+        flex: 0 0 calc((100% - 30px) / 2);
+    }
+
+    .fleet-prev {
+        left: -25px;
+    }
+
+    .fleet-next {
+        right: -25px;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .fleet-section {
+        padding: 50px 20px 60px;
+    }
+
+    .fleet-title {
+        font-size: 34px;
+        margin-bottom: 30px;
+    }
+
+    .fleet-carousel-wrapper {
+        padding: 0 15px;
+    }
+
+    .fleet-card {
+        flex: 0 0 100%;
+        height: 400px;
+    }
+
+    .fleet-photo {
+        height: 240px;
+    }
+
+    .fleet-info h3 {
+        font-size: 25px;
+    }
+
+    .fleet-specifications {
+        font-size: 15px;
+    }
+
+    .fleet-description {
+        font-size: 14px;
+    }
+
+    .fleet-prev {
+        left: -15px;
+    }
+
+    .fleet-next {
+        right: -15px;
+    }
+
+}

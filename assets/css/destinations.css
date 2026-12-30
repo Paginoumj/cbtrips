@@ -1,0 +1,319 @@
+
+/* ==============================
+   DESTINATIONS SECTION
+============================== */
+
+.destinations-section {
+    width: 100%;
+    padding: 70px 0 80px;
+    background-color: #FFFFFF;
+    overflow: hidden;
+}
+
+.destinations-title {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: #030919;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Carousel wrapper */
+
+.destinations-carousel-wrapper {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 35px;
+}
+
+/* Carousel container */
+
+.destinations-carousel-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Carousel track */
+
+.destinations-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease;
+    will-change: transform;
+}
+
+/* Destination cards */
+
+.destination-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    height: 380px;
+    background-color: #E7EBED;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Destination photos */
+
+.destination-photo {
+    width: 100%;
+    height: 290px;
+    background-color: #666D72;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.destination-photo span {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Destination information */
+
+.destination-info {
+    padding: 28px 20px 15px;
+}
+
+.destination-info h3 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #030919;
+    margin: 0 0 8px;
+}
+
+.destination-info p {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #4C5358;
+    margin: 0;
+}
+
+/* Carousel arrows */
+
+.destinations-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 6px;
+    background-color: #BDC3C5;
+    color: #030919;
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.destinations-arrow:hover {
+    background-color: #9DA3A7;
+}
+
+.destinations-prev {
+    left: -30px;
+}
+
+.destinations-next {
+    right: -30px;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+
+    .destination-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .destinations-section {
+        padding: 50px 0 60px;
+    }
+
+    .destinations-title {
+        font-size: 34px;
+        margin-bottom: 30px;
+    }
+
+    .destinations-carousel-wrapper {
+        padding: 0 35px;
+    }
+
+    .destination-card {
+        flex: 0 0 100%;
+        height: 380px;
+    }
+
+    .destination-photo {
+        height: 290px;
+    }
+
+    .destinations-prev {
+        left: -5px;
+    }
+
+    .destinations-next {
+        right: -5px;
+    }
+
+}
+
+
+/* ==============================
+   DESTINATIONS - CAROUSEL FIX
+============================== */
+
+/* Carousel wrapper */
+
+.destinations-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+/* Carousel container */
+
+.destinations-carousel-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Carousel track */
+
+.destinations-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease;
+    will-change: transform;
+}
+
+/* Destination cards */
+
+.destination-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 0;
+}
+
+/* Navigation arrows */
+
+.destinations-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #BDC3C5;
+    color: #030919;
+
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    z-index: 5;
+
+    transition: background-color 0.2s ease;
+}
+
+.destinations-arrow:hover {
+    background-color: #9DA3A7;
+}
+
+.destinations-arrow:disabled {
+    cursor: default;
+}
+
+.destinations-prev {
+    left: 0;
+}
+
+.destinations-next {
+    right: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .destinations-carousel-wrapper {
+        padding: 0 40px;
+    }
+
+    .destination-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 575px) {
+
+    .destinations-section {
+        padding: 50px 0 60px;
+    }
+
+    .destinations-title {
+        font-size: 34px;
+        margin-bottom: 30px;
+    }
+
+    .destinations-carousel-wrapper {
+        padding: 0 35px;
+    }
+
+    .destinations-track {
+        gap: 15px;
+    }
+
+    .destination-card {
+        flex: 0 0 100%;
+    }
+
+    .destinations-arrow {
+        width: 34px;
+        height: 42px;
+        font-size: 25px;
+    }
+
+    .destinations-prev {
+        left: 0;
+    }
+
+    .destinations-next {
+        right: 0;
+    }
+
+}
