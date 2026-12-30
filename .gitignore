@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+CLAUDE.md
+
+# Prints originais dos depoimentos (contêm endereços e códigos de reserva de clientes)
+Depoimentos/
