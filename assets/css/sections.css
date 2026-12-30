@@ -1,0 +1,324 @@
+/* =====================================================================
+   Seções da landing depois do Hero (Parte Joab Junior no Figma):
+   Safety, FAQ, Reviews, CTA e Footer.
+   Usa as variáveis de style.css (--navy, --silver, --border, fontes).
+   ===================================================================== */
+
+:root {
+  --mist: #E7EBED;
+  --slate: #4C5358;
+  --photo: #666D72;
+  --wrap: 1280px;
+  --gutter: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ===== Base compartilhada ===== */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: 80px; }
+
+.section-title {
+  margin: 0 0 30px;
+  font: 400 40px/50px var(--font-title);
+  color: var(--navy);
+  text-align: center;
+}
+
+/* Slot de foto: mostra o placeholder até a imagem existir em assets/img/... */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--photo);
+}
+.media img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* opacity (e não display:none) para não travar o lazy-load da imagem */
+.media.is-missing img { opacity: 0; }
+.media-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--white);
+  text-align: center;
+}
+
+.icon { flex: none; }
+
+/* Botão principal escuro (mesmo estilo do "Get a free quote" do hero) */
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 6px;
+  background: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--silver);
+  text-decoration: none;
+  transition: background-color .2s;
+}
+.btn-navy:hover { background: var(--navy-soft); color: var(--white); }
+
+:where(.btn-navy, .faq-toggle, .carousel-arrow, .carousel-dot, .btn-cta, .site-footer a, .wa-float, .carousel-track):focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+:where(.reviews, .site-footer) :focus-visible { outline-color: var(--silver) !important; }
+
+/* ===== Carrossel (Reviews) ===== */
+.carousel-shell {
+  --visible: 1.15;
+  --card-gap: 16px;
+  --arrow-gap: 16px;
+  --dots-gap: 18px;
+  --dot: var(--border);
+  --dot-active: var(--navy);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.carousel-track {
+  display: flex;
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 10px;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+
+.carousel-slide {
+  flex: 0 0 calc((100% - (var(--visible) - 1) * var(--card-gap)) / var(--visible));
+  scroll-snap-align: start;
+}
+
+.carousel-arrow {
+  display: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--silver);
+  color: var(--navy);
+  transition: filter .2s, opacity .2s;
+}
+.carousel-arrow:hover:not(:disabled) { filter: brightness(.92); }
+.carousel-arrow:disabled { opacity: .35; cursor: default; }
+
+.carousel-dots { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: var(--dots-gap); }
+.carousel-dot { position: relative; width: 20px; height: 24px; padding: 0; border: 0; background: none; }
+.carousel-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--dot);
+  transition: background-color .2s, transform .2s;
+}
+.carousel-dot[aria-current="true"]::before { background: var(--dot-active); transform: scale(1.15); }
+
+/* Tudo cabe na tela: esconde setas e bolinhas */
+.carousel-shell.is-static .carousel-arrow,
+.carousel-shell.is-static .carousel-dots { display: none; }
+
+@media (min-width: 768px) {
+  .carousel-shell { --visible: 2; --card-gap: 24px; grid-template-columns: 48px minmax(0, 1fr) 48px; column-gap: var(--arrow-gap); }
+  .carousel-arrow { display: flex; }
+}
+@media (min-width: 1200px) {
+  .carousel-shell { --visible: 3; }
+}
+
+/* ===== Safety ===== */
+.safety-title span { display: block; }
+.safety { padding-block: 50px; background: var(--mist); }
+.safety-grid { display: grid; gap: 32px; align-items: center; }
+/* Foto mostrada inteira: a moldura tem a mesma proporção da imagem (1920×1278) */
+.safety-photo { aspect-ratio: 1920 / 1278; }
+.safety-title { margin: 0; font: 400 44px/53px var(--font-title); color: var(--navy); }
+.safety-lead { max-width: 420px; margin: 44px 0 0; font-size: 17px; line-height: 25px; color: var(--slate); }
+.safety-text .btn-navy { margin-top: 28px; }
+
+@media (min-width: 992px) {
+  .safety-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+}
+
+/* ===== FAQ ===== */
+.faq-list { display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; background: var(--white); }
+.faq-q { margin: 0; }
+.faq-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 17px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: 700 17px/23px var(--font-body);
+  color: var(--navy);
+  text-align: left;
+  transition: padding-bottom .35s ease;
+}
+.faq-toggle[aria-expanded="true"] { padding-bottom: 8px; }
+
+/* Ícone + / − */
+.faq-icon { position: relative; flex: none; width: 14px; height: 14px; }
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--navy);
+  transition: transform .25s ease;
+}
+.faq-icon::after { transform: rotate(90deg); }
+.faq-toggle[aria-expanded="true"] .faq-icon::after { transform: rotate(0); }
+
+.faq-a { margin: 0; padding: 0 62px 18px 24px; font-size: 15px; line-height: 23px; color: var(--slate); }
+
+/* ===== Reviews ===== */
+.reviews { padding: 50px 0 40px; background: var(--navy); }
+.reviews .section-title { margin-bottom: 40px; color: var(--silver); }
+.reviews .carousel-shell { --dot: var(--slate); --dot-active: var(--silver); --dots-gap: 28px; }
+/* Cards de depoimento em Full HD: 1080×1920 no celular, 1920×1080 do tablet em diante.
+   Menos cards por vez que no Figma para o texto da imagem continuar legível. */
+.review-media { display: block; aspect-ratio: 9 / 16; background: var(--slate); }
+@media (min-width: 768px) {
+  .reviews .carousel-shell { --visible: 1; }
+  .review-media { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1200px) {
+  .reviews .carousel-shell { --visible: 2; --card-gap: 35px; --arrow-gap: 32px; }
+}
+
+/* ===== CTA WhatsApp ===== */
+.cta { padding: 66px 0 55px; background: var(--silver); text-align: center; }
+.cta-title { margin: 0 0 36px; font: 400 34px/43px var(--font-title); color: var(--navy); }
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 320px;
+  max-width: 100%;
+  height: 60px;
+  border-radius: 6px;
+  background: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  transition: background-color .2s, transform .2s;
+}
+.btn-cta:hover { background: var(--navy-soft); color: var(--white); transform: translateY(-2px); }
+
+/* ===== Footer ===== */
+.site-footer { padding: 54px 0 25px; background: var(--navy); color: var(--white); }
+.footer-grid { display: grid; gap: 40px; }
+.footer-logo { font: 400 26px/33px var(--font-title); color: var(--silver); text-decoration: none; }
+.footer-logo:hover { color: var(--white); }
+.footer-sub { display: block; margin-top: 10px; font-size: 15px; line-height: 20px; }
+.footer-heading { margin: 0 0 15px; font: 400 18px/23px var(--font-title); color: var(--silver); }
+.footer-links { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 19px; }
+.footer-links li + li { margin-top: 9px; }
+.footer-links a { font-size: 14px; line-height: 19px; color: var(--white); text-decoration: none; }
+.footer-links a:hover { color: var(--silver); text-decoration: underline; text-underline-offset: 3px; }
+.footer-divider { margin: 33px 0 26px; border: 0; border-top: 1px solid var(--slate); opacity: 1; }
+.footer-copy { margin: 0; font-size: 13px; line-height: 18px; color: var(--border); text-align: center; }
+
+@media (min-width: 992px) {
+  .footer-grid { grid-template-columns: 540fr 440fr 300fr; gap: 0; }
+}
+
+/* ===== Botão flutuante do WhatsApp (aparece depois do hero) ===== */
+.wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--navy);
+  box-shadow: 0 0 0 2px rgba(189, 195, 197, .55), 0 10px 26px rgba(3, 9, 25, .35);
+  color: var(--silver);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.wa-float.is-visible { opacity: 1; visibility: visible; transform: none; }
+.wa-float:hover { color: var(--white); }
+
+/* ===== Desktop largo: margens laterais de 80px do layout ===== */
+@media (min-width: 1200px) {
+  :root { --gutter: 40px; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 767.98px) {
+  .section { padding-block: 56px; }
+  .section-title { margin-bottom: 24px; font-size: 32px; line-height: 40px; }
+  .safety { padding-block: 48px; }
+  .safety-title { font-size: 34px; line-height: 42px; }
+  .safety-lead { margin-top: 20px; }
+  .reviews { padding: 48px 0 32px; }
+  .reviews .section-title { margin-bottom: 28px; }
+  .cta { padding: 48px 0; }
+  .cta-title { margin-bottom: 28px; font-size: 26px; line-height: 34px; }
+  .faq-toggle { padding-inline: 18px; font-size: 16px; }
+  .faq-a { padding-inline: 18px; }
+  .site-footer { padding-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta, .wa-float, .faq-toggle, .faq-icon::after { transition: none; }
+}
