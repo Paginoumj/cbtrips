@@ -84,7 +84,7 @@
 }
 .btn-navy:hover { background: var(--navy-soft); color: var(--white); }
 
-:where(.btn-navy, .faq-toggle, .carousel-arrow, .carousel-dot, .btn-cta, .site-footer a, .wa-float, .carousel-track):focus-visible {
+:where(.btn-navy, .faq-toggle, .carousel-arrow, .carousel-dot, .carousel-toggle, .btn-cta, .site-footer a, .wa-float, .carousel-track):focus-visible {
   outline: 2px solid var(--navy);
   outline-offset: 3px;
 }
@@ -138,7 +138,24 @@
 .carousel-arrow:hover:not(:disabled) { filter: brightness(.92); }
 .carousel-arrow:disabled { opacity: .35; cursor: default; }
 
-.carousel-dots { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: var(--dots-gap); }
+/* Linha de controle: botão pausar/continuar + bolinhas */
+.carousel-nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: var(--dots-gap); }
+.carousel-dots { display: flex; justify-content: center; }
+.carousel-toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--dot);
+  border-radius: 50%;
+  background: none;
+  color: var(--dot-active);
+  transition: border-color .2s, background-color .2s;
+}
+.carousel-toggle:hover { border-color: var(--dot-active); }
 .carousel-dot { position: relative; width: 20px; height: 24px; padding: 0; border: 0; background: none; }
 .carousel-dot::before {
   content: "";
@@ -156,7 +173,19 @@
 
 /* Tudo cabe na tela: esconde setas e bolinhas */
 .carousel-shell.is-static .carousel-arrow,
-.carousel-shell.is-static .carousel-dots { display: none; }
+.carousel-shell.is-static .carousel-nav { display: none; }
+
+/* Celular: o card ocupa a largura toda e as setas ficam abaixo dele, ladeando as bolinhas */
+@media (max-width: 767.98px) {
+  .carousel-shell { grid-template-columns: 44px minmax(0, 1fr) 44px; column-gap: 8px; }
+  .carousel-track { grid-column: 1 / -1; grid-row: 1; }
+  .carousel-arrow { display: flex; grid-row: 2; width: 44px; height: 44px; margin-top: var(--dots-gap); }
+  .carousel-arrow[data-dir="-1"] { grid-column: 1; }
+  .carousel-arrow[data-dir="1"] { grid-column: 3; }
+  .carousel-nav { grid-row: 2; grid-column: 2; gap: 6px; }
+  .carousel-dots { flex-wrap: wrap; }
+  .carousel-dot { width: 16px; }
+}
 
 @media (min-width: 768px) {
   .carousel-shell { --visible: 2; --card-gap: 24px; grid-template-columns: 48px minmax(0, 1fr) 48px; column-gap: var(--arrow-gap); }

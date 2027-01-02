@@ -513,7 +513,7 @@
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="wrap">
         <h2 class="section-title" id="reviews-title" data-i18n="reviewsTitle">What our travelers say</h2>
-        <div class="carousel-shell" data-carousel>
+        <div class="carousel-shell" data-carousel data-autoplay="10000">
           <button class="carousel-arrow" type="button" data-dir="-1" aria-label="Previous" data-i18n-aria="carouselPrev"><svg width="20" height="20" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
           <ul class="carousel-track" tabindex="0" aria-labelledby="reviews-title">
             <li class="carousel-slide">
@@ -561,24 +561,27 @@
             <li class="carousel-slide">
               <picture class="media review-media">
                 <source media="(min-width: 768px)" srcset="assets/img/reviews/review-08.jpg" width="1920" height="1080">
-                <img src="assets/img/reviews/review-08-portrait.jpg" width="1080" height="1920" alt="Review for driver Leonardo: “Hope to always have a driver like Leonardo! He was knowledgeable, patient, and a very good driver!”" loading="lazy" decoding="async">
+                <img src="assets/img/reviews/review-08-portrait.jpg" width="1080" height="1920" alt="5-star review for driver Leonardo: “Hope to always have a driver like Leonardo! He was knowledgeable, patient, and a very good driver!”" loading="lazy" decoding="async">
               </picture>
             </li>
             <li class="carousel-slide">
               <picture class="media review-media">
                 <source media="(min-width: 768px)" srcset="assets/img/reviews/review-09.jpg" width="1920" height="1080">
-                <img src="assets/img/reviews/review-09-portrait.jpg" width="1080" height="1920" alt="Review for driver Keila: “Keila fue una excelente conductora. Destacable la puntualidad. !!”" loading="lazy" decoding="async">
+                <img src="assets/img/reviews/review-09-portrait.jpg" width="1080" height="1920" alt="5-star review for driver Keila: “Keila fue una excelente conductora. Destacable la puntualidad. !!”" loading="lazy" decoding="async">
               </picture>
             </li>
             <li class="carousel-slide">
               <picture class="media review-media">
                 <source media="(min-width: 768px)" srcset="assets/img/reviews/review-10.jpg" width="1920" height="1080">
-                <img src="assets/img/reviews/review-10-portrait.jpg" width="1080" height="1920" alt="Review for driver Fernando: “Fernando was super nice and friendly, very happy with his service”" loading="lazy" decoding="async">
+                <img src="assets/img/reviews/review-10-portrait.jpg" width="1080" height="1920" alt="5-star review for driver Fernando: “Fernando was super nice and friendly, very happy with his service”" loading="lazy" decoding="async">
               </picture>
             </li>
           </ul>
           <button class="carousel-arrow" type="button" data-dir="1" aria-label="Next" data-i18n-aria="carouselNext"><svg width="20" height="20" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-          <div class="carousel-dots"></div>
+          <div class="carousel-nav">
+            <button class="carousel-toggle" type="button" aria-label="Pause slideshow"><svg width="14" height="14" aria-hidden="true"><use href="#i-pause"/></svg></button>
+            <div class="carousel-dots"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -633,6 +636,8 @@
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></symbol>
   </svg>
 

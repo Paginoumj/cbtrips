@@ -21,7 +21,8 @@
       faqA4: "Yes, on request. Tick “I need a child car seat” in the quote form and tell us the child's age so we bring the right seat.",
       reviewsTitle: "What our travelers say",
       ctaTitle: "Request your personalized quote on WhatsApp", ctaButton: "Chat on WhatsApp",
-      footerMenu: "Menu", carouselPrev: "Previous", carouselNext: "Next", carouselGoTo: "Go to position {n} of {total}"
+      footerMenu: "Menu", carouselPrev: "Previous", carouselNext: "Next", carouselGoTo: "Go to position {n} of {total}",
+      carouselPause: "Pause slideshow", carouselPlay: "Play slideshow"
     },
     pt: {
       safetyTitle1: "Viaje com segurança,", safetyTitle2: "aproveite sem preocupação", safetyCta: "Planeje seu trajeto",
@@ -37,7 +38,8 @@
       faqA4: "Sim, mediante solicitação. Marque “Preciso de cadeirinha infantil” no formulário e informe a idade da criança para levarmos o assento adequado.",
       reviewsTitle: "O que dizem nossos viajantes",
       ctaTitle: "Solicite seu orçamento personalizado pelo WhatsApp", ctaButton: "Conversar no WhatsApp",
-      footerMenu: "Menu", carouselPrev: "Anterior", carouselNext: "Próximo", carouselGoTo: "Ir para a posição {n} de {total}"
+      footerMenu: "Menu", carouselPrev: "Anterior", carouselNext: "Próximo", carouselGoTo: "Ir para a posição {n} de {total}",
+      carouselPause: "Pausar depoimentos", carouselPlay: "Reproduzir depoimentos"
     },
     es: {
       safetyTitle1: "Viaja seguro,", safetyTitle2: "disfruta sin preocupaciones", safetyCta: "Planifica tu traslado",
@@ -53,7 +55,8 @@
       faqA4: "Sí, bajo solicitud. Marca “Necesito una silla infantil” en el formulario e indícanos la edad del niño para llevar la silla adecuada.",
       reviewsTitle: "Lo que dicen nuestros viajeros",
       ctaTitle: "Solicita tu presupuesto personalizado por WhatsApp", ctaButton: "Chatear por WhatsApp",
-      footerMenu: "Menú", carouselPrev: "Anterior", carouselNext: "Siguiente", carouselGoTo: "Ir a la posición {n} de {total}"
+      footerMenu: "Menú", carouselPrev: "Anterior", carouselNext: "Siguiente", carouselGoTo: "Ir a la posición {n} de {total}",
+      carouselPause: "Pausar el carrusel", carouselPlay: "Reproducir el carrusel"
     },
     fr: {
       safetyTitle1: "Voyagez en sécurité,", safetyTitle2: "profitez librement", safetyCta: "Planifiez votre trajet",
@@ -69,7 +72,8 @@
       faqA4: "Oui, sur demande. Cochez « J'ai besoin d'un siège enfant » dans le formulaire et indiquez-nous l'âge de l'enfant pour que nous prévoyions le bon siège.",
       reviewsTitle: "Ce que disent nos voyageurs",
       ctaTitle: "Demandez votre devis personnalisé sur WhatsApp", ctaButton: "Discuter sur WhatsApp",
-      footerMenu: "Menu", carouselPrev: "Précédent", carouselNext: "Suivant", carouselGoTo: "Aller à la position {n} sur {total}"
+      footerMenu: "Menu", carouselPrev: "Précédent", carouselNext: "Suivant", carouselGoTo: "Aller à la position {n} sur {total}",
+      carouselPause: "Mettre le carrousel en pause", carouselPlay: "Lancer le carrousel"
     }
   };
   Object.keys(sectionTranslations).forEach((lang) => Object.assign(translations[lang], sectionTranslations[lang]));
@@ -109,7 +113,8 @@
 
   /* ===== Carrossel (Reviews) =====
      Rolagem nativa com scroll-snap (swipe, trackpad e teclado funcionam sozinhos);
-     o JS só cuida das setas e das bolinhas. Avança um card por vez. */
+     o JS só cuida das setas, das bolinhas e da passagem automática.
+     Avança um card por vez. data-autoplay="5000" = ms em cada card. */
   class Carousel {
     constructor(root) {
       this.root = root;
@@ -118,8 +123,13 @@
       this.prev = root.querySelector('[data-dir="-1"]');
       this.next = root.querySelector('[data-dir="1"]');
       this.dotsBox = root.querySelector(".carousel-dots");
+      this.toggle = root.querySelector(".carousel-toggle");
       this.index = 0;
       this.positions = 0;
+      this.delay = Number(root.dataset.autoplay) || 0;
+      this.pauses = new Set(); // motivos ativos para segurar o autoplay
+      if (this.delay) this.setupAutoplay();
+      else this.toggle?.remove();
 
       this.prev.addEventListener("click", () => this.goTo(this.index - 1));
       this.next.addEventListener("click", () => this.goTo(this.index + 1));
@@ -142,8 +152,64 @@
       if (positions !== this.positions) {
         this.positions = positions;
         this.renderDots();
+        this.restartAutoplay();
       }
       this.sync();
+    }
+
+    /* Pausa enquanto o visitante lê ou interage, e quando ninguém está vendo:
+       mouse em cima, foco pelo teclado, dedo na tela, seção fora da tela ou
+       aba em segundo plano. O botão pausar/continuar dá o controle ao visitante
+       (WCAG 2.2.2); com "reduzir movimento" no sistema, começa pausado. */
+    setupAutoplay() {
+      const hold = (reason, on) => {
+        if (on) this.pauses.add(reason);
+        else this.pauses.delete(reason);
+        this.restartAutoplay();
+      };
+
+      this.root.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && hold("hover", true));
+      this.root.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && hold("hover", false));
+
+      this.track.addEventListener("touchstart", () => hold("touch", true), { passive: true });
+      ["touchend", "touchcancel"].forEach((type) => this.track.addEventListener(type, () => hold("touch", false), { passive: true }));
+
+      // Só foco de teclado: o clique do mouse numa seta não deve parar o carrossel para sempre
+      this.root.addEventListener("focusin", (e) => hold("focus", e.target !== this.toggle && e.target.matches(":focus-visible")));
+      this.root.addEventListener("focusout", (e) => !this.root.contains(e.relatedTarget) && hold("focus", false));
+
+      document.addEventListener("visibilitychange", () => hold("hidden", document.hidden));
+
+      this.pauses.add("offscreen");
+      new IntersectionObserver(([entry]) => hold("offscreen", !entry.isIntersecting), { threshold: 0.35 }).observe(this.root);
+
+      this.toggle.addEventListener("click", () => this.setUserPaused(!this.pauses.has("user")));
+      this.setUserPaused(reducedMotion.matches);
+      reducedMotion.addEventListener("change", () => this.setUserPaused(reducedMotion.matches));
+    }
+
+    setUserPaused(paused) {
+      if (paused) this.pauses.add("user");
+      else this.pauses.delete("user");
+      this.toggle.querySelector("use").setAttribute("href", paused ? "#i-play" : "#i-pause");
+      this.labelToggle();
+      // Leitor de tela: anuncia o card novo só quando a troca é feita pelo visitante
+      this.track.setAttribute("aria-live", paused ? "polite" : "off");
+      this.restartAutoplay();
+    }
+
+    labelToggle() {
+      if (this.toggle) this.toggle.setAttribute("aria-label", t(this.pauses.has("user") ? "carouselPlay" : "carouselPause"));
+    }
+
+    // Reinicia a contagem: cada card fica o tempo cheio, inclusive depois de navegação manual
+    restartAutoplay() {
+      clearTimeout(this.timer);
+      if (!this.delay || this.pauses.size || this.positions <= 1) return;
+      this.timer = setTimeout(() => {
+        this.goTo(this.index + 1 < this.positions ? this.index + 1 : 0); // no último, volta ao primeiro
+        this.restartAutoplay();
+      }, this.delay);
     }
 
     renderDots() {
@@ -169,7 +235,9 @@
       const { scrollLeft, scrollWidth, clientWidth } = this.track;
       const atEnd = scrollLeft >= scrollWidth - clientWidth - 2;
       const index = atEnd ? this.positions - 1 : Math.round(scrollLeft / this.step);
+      const previous = this.index;
       this.index = Math.min(Math.max(index, 0), this.positions - 1);
+      if (this.index !== previous) this.restartAutoplay();
 
       [...this.dotsBox.children].forEach((dot, i) => {
         if (i === this.index) dot.setAttribute("aria-current", "true");
@@ -202,7 +270,7 @@
   /* ===== Troca de idioma: complementa o setLanguage() de script.js ===== */
   function applySectionLanguage() {
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-    carousels.forEach((carousel) => carousel.labelDots());
+    carousels.forEach((carousel) => { carousel.labelDots(); carousel.labelToggle(); });
   }
   // Registrado depois do listener de script.js, então roda com currentLanguage já atualizado
   document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click", applySectionLanguage));
